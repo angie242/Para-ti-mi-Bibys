@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Sorpresa 💙</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* 📱 TELÉFONO */
+.phone {
+    width: 320px;
+    height: 600px;
+    background: black;
+    border-radius: 30px;
+    overflow: hidden;
+    position: relative;
+    color: white;
+    text-align: center;
+}
+
+/* 🌌 ESTRELLAS */
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {opacity:0.2;}
+    to {opacity:1;}
+}
+
+/* SECCIONES */
+.section {
+    display: none;
+    padding-top: 80px;
+}
+
+.active {
+    display: block;
+}
+
+/* BOTONES */
+button {
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    margin: 10px;
+    cursor: pointer;
+}
+
+.yes { background:#00c6ff; color:white; }
+.no { background:#555; color:white; }
+
+/* 🎮 CORAZÓN */
+#heart {
+    font-size: 40px;
+    position: absolute;
+    cursor: pointer;
+}
+
+/* 🎁 */
+#gift img {
+    width: 140px;
+    cursor: pointer;
+    transition: 0.3s;
+    filter: drop-shadow(0 0 10px #00c6ff);
+}
+
+#gift img:hover {
+    transform: scale(1.1);
+}
+
+/* 🎂 */
+#cake img {
+    width: 180px;
+}
+
+.candle {
+    width: 8px;
+    height: 30px;
+    background: white;
+    display: inline-block;
+    margin: 5px;
+    position: relative;
+}
+
+.flame {
+    width: 10px;
+    height: 15px;
+    background: orange;
+    border-radius: 50%;
+    position: absolute;
+    top: -15px;
+    box-shadow: 0 0 15px orange;
+    opacity: 0;
+}
+
+/* ✨ TEXTO */
+.birthday h1 {
+    font-family: 'Georgia', serif;
+    font-size: 26px;
+    color: #ffffff;
+    text-shadow: 0 0 10px #00c6ff;
+}
+
+/* 🔥 LLAMA ANIMADA */
+.flame {
+    animation: flicker 0.3s infinite alternate;
+}
+
+@keyframes flicker {
+    from {transform: scale(1);}
+    to {transform: scale(1.2);}
+}
+
+/* 💥 CONFETI */
+.confetti {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    top: -10px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(600px);
+        opacity: 0;
+    }
+}
+
+/* 🎁 LUZ */
+#light {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(0,198,255,0.8) 0%, transparent 70%);
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    opacity: 0;
+}
+
+.open {
+    transform: scale(1.2) rotate(10deg);
+}
+
+.showLight {
+    animation: glow 1s forwards;
+}
+
+@keyframes glow {
+    0% { transform: translateX(-50%) scale(0); opacity: 0; }
+    100% { transform: translateX(-50%) scale(2); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="phone" id="phone">
+
+<!-- 🌌 ESTRELLAS -->
+<script>
+for(let i=0;i<40;i++){
+    let s=document.createElement("div");
+    s.className="star";
+    s.style.left=Math.random()*100+"%";
+    s.style.top=Math.random()*100+"%";
+    document.getElementById("phone").appendChild(s);
+}
+</script>
+
+<!-- 🎮 JUEGO -->
+<div id="screenGame" class="section active">
+<h3>TOCA EL❤️</h3>
+<div id="heart">❤️</div>
+</div>
+
+<!-- 🎁 REGALO -->
+<div id="screen1" class="section">
+<div id="gift" onclick="openGift()">
+    <img id="giftBox" src="regalo.png">
+    <div id="light"></div>
+</div>
+<h3>Abre tu regalo</h3>
+</div>
+
+<!-- ❓ -->
+<div id="screen2" class="section">
+<h3>¿Seguro quieres abrirlo?</h3>
+<img src="osito.gif" style="width:150px; margin:10px auto; display:block;">
+<button class="yes" onclick="next(4)">Siii❤️</button>
+<button class="no" onclick="nextGame()">No</button>
+
+</div>
+
+<!-- 🎂 -->
+<div id="screen4" class="section">
+<div id="cake">
+<img src="https://cdn-icons-png.flaticon.com/512/992/992700.png">
+</div>
+
+<div>
+<div class="candle"><div class="flame"></div></div>
+<div class="candle"><div class="flame"></div></div>
+<div class="candle"><div class="flame"></div></div>
+</div>
+
+<p id="cakeText"></p>
+</div>
+
+<!-- 🎉 -->
+<div id="screen5" class="section">
+<h2 id="birthdayText"></h2>
+<button class="yes" onclick="next(6)">Continuar</button>
+</div>
+
+<!-- 💌 -->
+<div id="screen6" class="section">
+<p id="text"></p>
+
+<audio controls autoplay loop id="music">
+<source src="audio.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+</div>
+
+<script>
+
+let userName="David";
+
+/* cambiar pantalla */
+function next(n){
+    document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+    document.getElementById("screen"+n).classList.add("active");
+
+    if(n===4) startCake();
+    if(n===6) writeText();
+}
+
+function nextGame(){
+    document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+    document.getElementById("screenGame").classList.add("active");
+
+    startGame(); // reinicia el juego
+}
+
+
+/* 🎮 juego */
+function startGame(){
+    let heart=document.getElementById("heart");
+
+    function move(){
+        heart.style.left=Math.random()*80+"%";
+        heart.style.top=Math.random()*60+"%";
+    }
+
+    heart.onclick=()=>{
+        next(1);
+    };
+
+    move();
+    setInterval(move,1000);
+}
+
+startGame();
+
+/* 🎁 click regalo */
+document.addEventListener("click", function(e){
+    if(e.target.closest("#gift")){
+        let gift = document.getElementById("gift");
+        gift.style.transform="scale(0)";
+        setTimeout(()=> next(2),300);
+    }
+});
+
+/* 🎂 pastel */
+function startCake(){
+    let flames=document.querySelectorAll(".flame");
+
+    flames.forEach((f,i)=>{
+        setTimeout(()=>f.style.opacity=1,i*500);
+    });
+
+    let msg=["❤️","✨","🎉","Feliz cumpleaños<br>Amor de mi Vida❤️"];
+    let i=0;
+
+    let interval=setInterval(()=>{
+        document.getElementById("cakeText").innerHTML=msg[i];
+        i++;
+
+        if(i>=msg.length){
+            clearInterval(interval);
+
+            setTimeout(()=>{
+                document.getElementById("birthdayText").innerHTML = `
+                <div class="birthday">
+                    <h1>Happy Birthday<br>${userName}❤️</h1>
+                    <img src="pastel.gif" style="width:180px; margin-top:20px; border-radius:10px; box-shadow:0 0 15px #00c6ff;">
+                </div>
+                `;
+
+                startConfetti();
+                next(5);
+            },2000);
+        }
+    },1200);
+}
+
+/* 💌 carta */
+function writeText(){
+    let message="Feliz cumpleaños Amor Mio ❤️...";
+    let i=0;
+
+    let interval=setInterval(()=>{
+        document.getElementById("text").innerHTML+=message[i];
+        i++;
+        if(i>=message.length) clearInterval(interval);
+    },40);
+}
+
+/* música */
+document.addEventListener("click", () => {
+    let music = document.getElementById("music");
+    if(music) music.play();
+});
+
+/* confeti */
+function startConfetti(){
+    for(let i=0;i<80;i++){
+        let conf = document.createElement("div");
+        conf.className = "confetti";
+        conf.style.left = Math.random()*100 + "%";
+        conf.style.background = ["#00c6ff","#ff6fa5","#fff","#ffd700"][Math.floor(Math.random()*4)];
+        conf.style.animationDuration = (2 + Math.random()*3) + "s";
+        document.body.appendChild(conf);
+
+        setTimeout(()=>conf.remove(),5000);
+    }
+}
+
+/* abrir regalo */
+function openGift(){
+    let gift = document.getElementById("giftBox");
+    let light = document.getElementById("light");
+
+    gift.classList.add("open");
+    light.classList.add("showLight");
+
+    setTimeout(()=>{
+        next(2);
+    },1000);
+}
+
+</script>
+
+</body>
+</html>
